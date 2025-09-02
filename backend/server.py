@@ -22,6 +22,11 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
+# Google Blogger API configuration
+GOOGLE_API_KEY = os.environ.get('GOOGLE_BLOGGER_API_KEY')
+BLOGGER_BLOG_ID = os.environ.get('BLOGGER_BLOG_ID')
+BLOGGER_API_BASE_URL = "https://www.googleapis.com/blogger/v3"
+
 # Create the main app without a prefix
 app = FastAPI()
 
