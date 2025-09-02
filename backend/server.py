@@ -43,6 +43,32 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class BlogPost(BaseModel):
+    id: str
+    title: str
+    content: str
+    published: str
+    updated: str
+    url: str
+    author: Optional[str] = None
+    labels: Optional[List[str]] = []
+
+class BlogPostSummary(BaseModel):
+    id: str
+    title: str
+    content: str  # This will be truncated content
+    published: str
+    updated: str
+    url: str
+    author: Optional[str] = None
+    labels: Optional[List[str]] = []
+
+class BlogPostsResponse(BaseModel):
+    posts: List[BlogPostSummary]
+    total_posts: int
+    page: int
+    has_more: bool
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
